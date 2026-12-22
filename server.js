@@ -84,7 +84,9 @@ async function mp3(res, dir, id) {
 }
 
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); }
+  catch { return send(res, 400, { error: 'Bad request' }); }
   if (url.pathname === '/') return res.end('API OK');
   const kind = { '/api/mp3': 'mp3', '/api/search': 'search' }[url.pathname];
   if (!kind) return send(res, 404, { error: 'Not found' });
